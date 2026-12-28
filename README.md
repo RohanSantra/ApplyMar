@@ -50,6 +50,8 @@ Development sign-in, registration, and demo role switching use a session-bound a
 
 The source repository is [RohanSantra/ApplyMar](https://github.com/RohanSantra/ApplyMar) and is private.
 
+The live Render preview is deployed at [https://applymar.onrender.com](https://applymar.onrender.com) (health check: [https://applymar.onrender.com/api/health](https://applymar.onrender.com/api/health)).
+
 The Render preview uses the free web-service plan, Singapore region, HTTPS session cookies, and disables the shared development demo accounts. User registration is handled by ApplyMar. To bootstrap an administrator, set `APPLYMAR_ADMIN_EMAIL` and `APPLYMAR_ADMIN_PASSWORD` as private Render environment variables; use a password with at least 12 characters.
 
 The free preview defaults to an in-memory H2 database. Render free web services sleep after 15 minutes without traffic, and their local state is lost when they restart or redeploy. **Do not use this preview for real applicant data or records that need to persist.** For persistent data, provide an external database through Render environment variables (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DRIVER`, `DB_DIALECT`, and optionally `DDL_AUTO`). Never commit database credentials or `.env` files.

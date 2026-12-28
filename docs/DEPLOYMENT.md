@@ -2,6 +2,8 @@
 
 ## Render free preview
 
+Live preview URL: [https://applymar.onrender.com](https://applymar.onrender.com) (health check: `/api/health`).
+
 This repository includes a one-service deployment: Render builds the Vite frontend, packages it into the Spring Boot jar, and runs the jar as a Docker web service. The React app and API share a host, so session cookies stay same-origin.
 
 ### Setup

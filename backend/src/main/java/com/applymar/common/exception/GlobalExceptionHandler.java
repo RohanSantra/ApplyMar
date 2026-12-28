@@ -36,6 +36,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> unauthorized(UnauthorizedException ex) { return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse(false,ex.getMessage(),null,Map.of())); }
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> denied(AccessDeniedException ex) { return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ErrorResponse(false,"Forbidden",null,Map.of())); }
+    @ExceptionHandler({org.springframework.web.servlet.resource.NoResourceFoundException.class,
+            org.springframework.web.servlet.NoHandlerFoundException.class})
+    public ResponseEntity<ErrorResponse> noResource(Exception ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(false, "Resource not found", null, Map.of()));
+    }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> unexpected(Exception ex) { return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorResponse(false,"Unexpected server error",null,Map.of())); }
 }
