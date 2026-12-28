@@ -8,7 +8,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
-@Profile("dev & !prod")
+@Profile("(dev | render) & !prod")
 @ConditionalOnProperty(name = "applymar.demo.enabled", havingValue = "true")
 @Order(11)
 public class DemoExpansionRunner implements ApplicationRunner {

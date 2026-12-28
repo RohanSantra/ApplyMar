@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@Profile("dev & !prod")
+@Profile("(dev | render) & !prod")
 @ConditionalOnProperty(name = "applymar.demo.enabled", havingValue = "true")
 public class DemoController {
     private final DemoDataSeeder seeder;

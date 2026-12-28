@@ -14,7 +14,7 @@ This repository includes a one-service deployment: Render builds the Vite fronte
 4. Wait for the Docker build and deploy to finish. Check `/api/health` on the generated `onrender.com` URL.
 5. To create an initial administrator, add `APPLYMAR_ADMIN_EMAIL` and `APPLYMAR_ADMIN_PASSWORD` in the service's private environment settings. The password must have at least 12 characters. Redeploy after adding them.
 
-The included Blueprint selects the free web-service plan in Singapore. The service uses the `render` Spring profile, disables development demo accounts, enables the local arithmetic CAPTCHA, and sets secure session cookies.
+The included Blueprint selects the free web-service plan in Singapore. The service uses the `render` Spring profile, enables the seeded demo dataset and UI quick logins (`APPLYMAR_DEMO_ENABLED=true`) for testing, enables the local arithmetic CAPTCHA, and sets secure session cookies. Set `APPLYMAR_DEMO_ENABLED=false` in Render to disable demo data and quick logins.
 
 ### Database and free-tier limits
 

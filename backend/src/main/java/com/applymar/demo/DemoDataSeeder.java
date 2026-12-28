@@ -39,7 +39,7 @@ import java.time.*;
 import java.util.List;
 
 @Component
-@Profile("dev & !prod")
+@Profile("(dev | render) & !prod")
 @ConditionalOnProperty(name = "applymar.demo.enabled", havingValue = "true")
 @Order(10)
 public class DemoDataSeeder implements ApplicationRunner {
