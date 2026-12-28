@@ -41,9 +41,12 @@ public class SecurityConfig {
                                           AccountStatusFilter accountStatusFilter) throws Exception {
         CookieCsrfTokenRepository csrf = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrf.setCookieCustomizer(cookie -> cookie.sameSite("Lax"));
+        CsrfTokenRequestAttributeHandler csrfHandler = new CsrfTokenRequestAttributeHandler();
+        csrfHandler.setCsrfRequestAttributeName(null);
 
         http.cors(c -> c.configurationSource(cors))
                 .csrf(c -> c.csrfTokenRepository(csrf)
+                        .csrfTokenRequestHandler(csrfHandler)
                         .ignoringRequestMatchers("/oauth2/**", "/login/oauth2/**"))
                 .addFilterBefore(accountStatusFilter, UsernamePasswordAuthenticationFilter.class)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
