@@ -1,6 +1,6 @@
 # Setup
 
-Prerequisites: JDK 25 (LTS) and the included Maven wrapper. MySQL 8+ is required for production deployments.
+Prerequisites: JDK 21 (LTS) and the included Maven wrapper. MySQL 8+ is required for production deployments.
 
 ## Database profiles
 
@@ -53,7 +53,7 @@ Do not use `root` for the application. The database user needs normal CRUD privi
 1. For production, create or verify `applymar_db`; the application and migration scripts must not delete or reset existing data.
 2. Apply `database/migrations/V2__applymar_recruitment_platform.sql` once to an existing ApplyMar database. Use the migration tool or DBA process appropriate for your environment.
 3. Set `spring.profiles.active=prod` for production. Local runs default to `dev`.
-4. Ensure the terminal is using JDK 25. If needed, set `JAVA_HOME` to the JDK 25 installation and prepend its `bin` directory to `PATH`.
+4. Ensure the terminal is using JDK 21. If needed, set `JAVA_HOME` to the JDK 21 installation and prepend its `bin` directory to `PATH`.
 5. Run backend commands from `backend/`:
    ```powershell
    cd backend

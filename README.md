@@ -14,7 +14,7 @@ ApplyMar is a job application and interview tracker with candidate, recruiter, a
 
 ### Backend
 
-Use JDK 25. From the repository root, run:
+Use JDK 21 (LTS). From the repository root, run:
 
 ```powershell
 cd backend

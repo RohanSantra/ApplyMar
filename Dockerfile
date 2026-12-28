@@ -6,13 +6,13 @@ COPY frontend/ ./
 ENV VITE_USE_MOCK=false
 RUN npm run build
 
-FROM maven:3.9-eclipse-temurin-25 AS backend-build
+FROM maven:3.9-eclipse-temurin-21 AS backend-build
 WORKDIR /workspace/backend
 COPY backend/ ./
 COPY --from=frontend-build /workspace/frontend/dist/ ./src/main/resources/static/
 RUN mvn -B -DskipTests package
 
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=backend-build /workspace/backend/target/applymar-0.0.1-SNAPSHOT.jar ./app.jar
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:InitialRAMPercentage=20"

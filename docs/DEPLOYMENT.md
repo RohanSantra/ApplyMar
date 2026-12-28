@@ -48,4 +48,4 @@ cd ..\backend
 .\mvnw.cmd -DskipTests package
 ```
 
-The Render Docker build uses Node 22 and JDK 25 and runs the frontend build before packaging the backend.
+The Render Docker build uses Node 22 and JDK 21 and runs the frontend build before packaging the backend.
