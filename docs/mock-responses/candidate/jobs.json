@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "message": "Published jobs retrieved",
+  "data": {
+    "content": [{
+      "id": 101,
+      "companyId": 12,
+      "companyName": "Example Technologies",
+      "title": "Java Backend Engineer",
+      "location": "Pune",
+      "workMode": "HYBRID",
+      "status": "PUBLISHED"
+    }],
+    "number": 0,
+    "size": 10,
+    "totalElements": 1,
+    "totalPages": 1
+  }
+}

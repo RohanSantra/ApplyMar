@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "message": "Applicants retrieved",
+  "data": {
+    "content": [{
+      "id": 501,
+      "companyName": "Example Technologies",
+      "jobTitle": "Java Backend Engineer",
+      "status": "APPLIED",
+      "priority": "MEDIUM"
+    }],
+    "number": 0,
+    "size": 10,
+    "totalElements": 1,
+    "totalPages": 1
+  }
+}

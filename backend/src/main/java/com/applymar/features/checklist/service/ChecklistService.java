@@ -1,0 +1,16 @@
+package com.applymar.features.checklist.service;
+import com.applymar.common.exception.*; import com.applymar.common.util.SecurityUtils; import com.applymar.features.application.entity.Application; import com.applymar.features.application.repository.ApplicationRepository; import com.applymar.features.checklist.dto.ChecklistDtos.*; import com.applymar.features.checklist.entity.ChecklistItem; import com.applymar.features.checklist.repository.ChecklistItemRepository; import com.applymar.features.checklist.enums.*; import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.Transactional; import java.time.Instant; import java.util.List;
+@Service
+public class ChecklistService {
+ private final ApplicationRepository applications; private final ChecklistItemRepository items;
+ public ChecklistService(ApplicationRepository applications,ChecklistItemRepository items){this.applications=applications;this.items=items;}
+ private Application ownedApp(Long id){Long uid=SecurityUtils.currentUserId();return applications.findByIdAndUserId(id,uid).orElseThrow(()->new ResourceNotFoundException("Application not found"));}
+ private ChecklistItem ownedItem(Long id){Long uid=SecurityUtils.currentUserId();return items.findByIdAndApplicationUserId(id,uid).orElseThrow(()->new ResourceNotFoundException("Checklist item not found"));}
+ public ChecklistResponse get(Long appId){Application a=ownedApp(appId);return summary(a);}
+ @Transactional public ChecklistResponse create(Long appId,ItemRequest r){Application a=ownedApp(appId);ChecklistItem i=new ChecklistItem();i.setApplication(a);i.setTitle(r.title().trim());i.setCategory(r.category());i.setPriority(r.priority());i.setDueAt(r.dueAt());i.setCompleted(false);items.save(i);return summary(a);}
+ @Transactional public ChecklistResponse update(Long id,ItemRequest r){ChecklistItem i=ownedItem(id);i.setTitle(r.title().trim());i.setCategory(r.category());i.setPriority(r.priority());i.setDueAt(r.dueAt());items.save(i);return summary(i.getApplication());}
+ @Transactional public ChecklistResponse complete(Long id,CompleteRequest r){ChecklistItem i=ownedItem(id);i.setCompleted(r.completed());i.setCompletedAt(r.completed()?Instant.now():null);items.save(i);return summary(i.getApplication());}
+ @Transactional public void delete(Long id){items.delete(ownedItem(id));}
+ @Transactional public ChecklistResponse reset(Long appId){Application a=ownedApp(appId);for(ChecklistItem i:items.findByApplicationIdOrderByCreatedAtAsc(appId)){i.setCompleted(false);i.setCompletedAt(null);}return summary(a);}
+ private ChecklistResponse summary(Application a){List<ChecklistItem> all=items.findByApplicationIdOrderByCreatedAtAsc(a.getId());int total=all.size(),done=(int)all.stream().filter(ChecklistItem::isCompleted).count();int progress=total==0?0:(int)Math.round(done*100.0/total);ReadinessStatus readiness=progress<40?ReadinessStatus.NOT_READY:progress<100?ReadinessStatus.PREPARING:ReadinessStatus.CHECKLIST_COMPLETE;var response=all.stream().map(i->new ItemResponse(i.getId(),i.getTitle(),i.getCategory(),i.getPriority(),i.isCompleted(),i.getDueAt(),i.getCompletedAt())).toList();return new ChecklistResponse(a.getId(),total,done,total-done,progress,readiness,response);}
+}

@@ -1,0 +1,1 @@
+package com.applymar.features.interview.enums; public enum InterviewRound { SCREENING, TECHNICAL, HR, MANAGERIAL, FINAL, OTHER }

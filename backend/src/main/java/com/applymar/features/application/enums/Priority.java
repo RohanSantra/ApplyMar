@@ -1,0 +1,1 @@
+package com.applymar.features.application.enums; public enum Priority { LOW, MEDIUM, HIGH }

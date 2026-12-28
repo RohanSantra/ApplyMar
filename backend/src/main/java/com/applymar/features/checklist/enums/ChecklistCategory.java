@@ -1,0 +1,1 @@
+package com.applymar.features.checklist.enums; public enum ChecklistCategory { COMPANY_RESEARCH, TECHNICAL, DOCUMENTS, COMMUNICATION, LOGISTICS, OTHER }

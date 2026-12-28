@@ -1,0 +1,1 @@
+package com.applymar.features.reminder.enums; public enum EmailStatus { NOT_REQUIRED, PENDING, PROCESSING, SENT, FAILED, CANCELLED }

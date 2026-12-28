@@ -1,0 +1,1 @@
+package com.applymar.features.interview.enums; public enum InterviewMode { ONLINE, OFFLINE, PHONE }

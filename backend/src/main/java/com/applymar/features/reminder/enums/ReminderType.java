@@ -1,0 +1,1 @@
+package com.applymar.features.reminder.enums; public enum ReminderType { INTERVIEW, FOLLOW_UP, ASSESSMENT, DEADLINE, OTHER }

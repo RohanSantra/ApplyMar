@@ -1,0 +1,3 @@
+package com.applymar.security;
+import com.applymar.common.response.ErrorResponse; import com.fasterxml.jackson.databind.ObjectMapper; import jakarta.servlet.http.*; import org.springframework.security.access.AccessDeniedException; import org.springframework.security.web.access.AccessDeniedHandler; import java.io.IOException; import java.util.Map;
+public class RestAccessDeniedHandler implements AccessDeniedHandler { private final ObjectMapper mapper=new ObjectMapper().findAndRegisterModules(); public void handle(HttpServletRequest r,HttpServletResponse s,AccessDeniedException e)throws IOException { s.setStatus(403); s.setContentType("application/json"); mapper.writeValue(s.getOutputStream(),new ErrorResponse(false,"Forbidden",null,Map.of())); } }

@@ -1,0 +1,1 @@
+package com.applymar.features.application.enums; public enum ApplicationStatus { APPLIED, SHORTLISTED, INTERVIEW, SELECTED, REJECTED }

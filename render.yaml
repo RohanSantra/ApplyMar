@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: applymar
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: APPLYMAR_DEMO_ENABLED
+        value: "false"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"

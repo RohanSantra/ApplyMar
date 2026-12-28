@@ -1,0 +1,1 @@
+package com.applymar.features.application.enums; public enum WorkMode { ONSITE, REMOTE, HYBRID }

@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "message": "Administrative records retrieved",
+  "data": {
+    "pendingRecruiters": 3,
+    "pendingCompanies": 2,
+    "suspendedUsers": 1,
+    "openJobReports": 4
+  }
+}

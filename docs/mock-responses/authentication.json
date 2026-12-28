@@ -1,0 +1,1 @@
+{"success":true,"message":"Login successful","data":{"id":1,"name":"Demo User","email":"demo@example.com","avatarUrl":null,"authProvider":"LOCAL","emailVerified":false,"hasPassword":true,"googleConnected":false,"emailRemindersEnabled":false}}

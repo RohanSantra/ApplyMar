@@ -1,0 +1,1 @@
+{"success":true,"message":"Pipeline retrieved","data":{"totalApplications":0,"stages":[{"status":"APPLIED","count":0,"applications":[]},{"status":"SHORTLISTED","count":0,"applications":[]},{"status":"INTERVIEW","count":0,"applications":[]},{"status":"SELECTED","count":0,"applications":[]},{"status":"REJECTED","count":0,"applications":[]}]}}

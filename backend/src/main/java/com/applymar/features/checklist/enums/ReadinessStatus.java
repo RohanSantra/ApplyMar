@@ -1,0 +1,1 @@
+package com.applymar.features.checklist.enums; public enum ReadinessStatus { NOT_READY, PREPARING, CHECKLIST_COMPLETE }

@@ -1,0 +1,1 @@
+package com.applymar.features.user.enums; public enum AuthProvider { LOCAL, GOOGLE, BOTH }

@@ -1,0 +1,1 @@
+package com.applymar.features.interview.enums; public enum InterviewResult { SCHEDULED, PENDING, PASSED, FAILED, CANCELLED }

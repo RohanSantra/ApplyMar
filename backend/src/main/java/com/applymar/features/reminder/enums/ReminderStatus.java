@@ -1,0 +1,1 @@
+package com.applymar.features.reminder.enums; public enum ReminderStatus { OVERDUE, TODAY, UPCOMING, COMPLETED }
