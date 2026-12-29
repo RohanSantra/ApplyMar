@@ -48,7 +48,7 @@ Development sign-in, registration, and demo role switching use a session-bound a
 
 `render.yaml` and `Dockerfile` deploy the frontend and backend together as one Render web service. This keeps browser sessions same-origin. Push the repository to a **private GitHub repository**, connect that repository to Render, and create a Blueprint from `render.yaml`.
 
-The source repository is [RohanSantra/ApplyMar](https://github.com/RohanSantra/ApplyMar) and is private.
+The source repository is [RohanSantra/ApplyMar](https://github.com/RohanSantra/ApplyMar) and is public.
 
 The live Render preview is deployed at [https://applymar.onrender.com](https://applymar.onrender.com) (health check: [https://applymar.onrender.com/api/health](https://applymar.onrender.com/api/health)).
 
